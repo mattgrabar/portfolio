@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>mattgrabar — игры и виртуальные туры</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+<a class="skip" href="#projects">К проектам</a>
+<div class="page">
+<header>
+<a class="logo" href="#top" aria-label="mattgrabar, в начало">
+<svg viewBox="0 0 32 32" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M4 2h24v2h2v20h-2v2h-2v2h4v2H2v-2h4v-2H4v-2H2V4h2z"/><path fill="var(--paper)" d="M4 4h24v20H4zM8 26h16v2H8z"/><path fill="currentColor" d="M6 6h20v14H6zM20 21h5v2h-5z"/><path fill="var(--pencil)" d="M8 8h16v10H8z"/><path fill="#171717" class="eye" d="M11 10h2v3h-2zM19 10h2v3h-2zM12 14h2v1h4v-1h2v1h-2v1h-4v-1h-2z"/></svg>
+<span>mattgrabar</span></a>
+<div class="navbar">
+<nav aria-label="Разделы"><a class="mark" href="#projects">Проекты</a><a class="mark" href="#about">Обо мне</a><a class="mark" href="#experience">Опыт</a><a class="mark" href="#contact">Контакты</a></nav>
+<button type="button" class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Сменить тему">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20.8 14.2C19 21 10.6 23.9 5.5 18.4A9.2 9.2 0 0 1 10 3.1 7.8 7.8 0 0 0 20.8 14.2Z"/><g class="sun" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.3 4.3l2 2m11.4 11.4 2 2M4.3 19.7l2-2M17.7 6.3l2-2"/></g></svg>
+</button></div>
+</header>
+<main>
+<section class="hero" aria-labelledby="hello">
+<div class="hello">
+<h1 id="hello">Привет, я<br><em>mattgrabar<svg class="stroke" viewBox="0 0 440 28" aria-hidden="true"><path fill="currentColor" d="M4 17Q88 5 194 5Q311 2 433 17Q444 20 435 21Q268 9 192 12C106 13 45 21 5 23Q-1 22 4 17ZM57 24Q86 17 168 16Q119 18 55 25Z"/></svg></em></h1>
+<p>Учусь в Гомеле. В свободное время делаю игры и виртуальные туры.</p>
+<a class="action" href="https://mattgrabar.github.io/MyRoom_Example/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M5 21V4h14v17M5 4l10-2v19M12 12v2"/></svg><span>Зайти в мою комнату</span></a>
+</div>
+<div class="room">
+<div class="view" role="slider" tabindex="0" aria-label="Повернуть комнату" aria-valuemin="-30" aria-valuemax="30" aria-valuenow="0" aria-describedby="note">
+<img alt="Моя комната с рабочим столом у окна и синим пледом" src="assets/room.png" width="820" height="820" draggable="false">
+<canvas width="950" height="950" hidden aria-hidden="true"></canvas>
+</div>
+<div class="note" id="note"><span>можно крутить</span><svg viewBox="0 0 79 49" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 26C21 35 49 40 47 24C44 14 29 29 43 35Q63 41 74 4M62 13Q72 7 74 4Q75 13 77 18"/></svg></div>
+</div>
+</section>
+<section id="projects" class="work" aria-label="Проекты">
+<h2>Проекты</h2>
+<article>
+<figure data-gallery="gym" data-index="0" class="gym"><button type="button" class="photo" aria-haspopup="dialog" aria-label="Увеличить кадр"><img class="frame on" aria-hidden="false" alt="Вид от входа на беговые дорожки и силовую зону" draggable="false" src="assets/gym-general.png"><img class="frame " aria-hidden="true" alt="Беговые дорожки у панорамных окон" draggable="false" src="assets/gym-window.png"><img class="frame " aria-hidden="true" alt="Расположение тренажёров на плане зала" draggable="false" src="assets/gym-plan.png"><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span></button><div class="shotnav" role="group" aria-label="Кадры проекта Зал"><button type="button" class="mark" aria-pressed="true">Общий вид</button><button type="button" class="mark" aria-pressed="false">У окна</button><button type="button" class="mark" aria-pressed="false">План зала</button></div></figure>
+<div class="text"><h3>3D-тур по залу</h3>
+<p>К виртуальному залу я сделал редактор. Можно передвинуть скамью на плане и опубликовать изменения. В следующий раз посетители увидят её уже на новом месте.</p>
+<a class="action" href="https://gym.mattgrabar.online/" target="_blank" rel="noopener noreferrer"><span>Пройтись по залу</span></a>
+</div>
+</article>
+<article>
+<figure data-gallery="game" data-index="0" class="mobile"><button type="button" class="photo" aria-haspopup="dialog" aria-label="Увеличить кадр"><img class="frame on" aria-hidden="false" alt="Четвёртая волна на мосту у мельницы" draggable="false" src="assets/game-battle.png"><img class="frame " aria-hidden="true" alt="Выбор карты и набора башен перед боем" draggable="false" src="assets/game-maps.png"><img class="frame " aria-hidden="true" alt="Страж, Следопыт и Дозорный в меню персонажей" draggable="false" src="assets/game-heroes.png"><span aria-hidden="true" class="expand"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span></button><div class="shotnav" role="group" aria-label="Кадры проекта Tower Defense"><button type="button" class="mark" aria-pressed="true">В бою</button><button type="button" class="mark" aria-pressed="false">Карты</button><button type="button" class="mark" aria-pressed="false">Герои</button></div></figure>
+<div class="text"><h3 lang="en">Tower Defense</h3>
+<p>Поставить лучника у моста или накопить на пушку? На первой карте нужно отбить 20 волн, а на «Ледяном перевале» уже 30.</p>
+<button type="button" class="action more" aria-haspopup="dialog"><span>Открыть скриншоты</span></button>
+</div>
+</article>
+</section>
+<section id="about" class="info">
+<h2>Обо мне</h2>
+<div><p>Все свои проекты я делаю с помощью ИИ. Вместе с ним пишу код, ищу ошибки и пробую разные варианты интерфейса.</p>
+<p>В 3D люблю возиться с мелочами. Когда собирал свою комнату по фотографиям, даже подгонял рисунок на пледе, чтобы он не обрывался на сгибе.</p>
+<p class="small">Работаю с Blender, WebGL, JavaScript и Unity.</p></div>
+</section>
+<section class="info" id="experience">
+<h2>Опыт</h2>
+<div><h3>Проверка заданий в dl.ai</h3>
+<p>Я дорабатывал очередь проверок. Добавил выбор нескольких заданий и кнопку «Выделить все», чтобы отправлять на проверку сразу всю страницу.</p></div>
+</section>
+</main>
+<footer id="contact">
+<div class="byline"><h2>На <em>связи</em></h2>
+<div class="links">
+<a href="https://t.me/mgrabar" target="_blank" rel="noopener noreferrer" aria-label="Telegram @mgrabar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 3.2c1.3-.5 2.1.1 1.8 1.7l-3.2 15.3c-.2 1.1-1.1 1.4-2 .8l-5.8-4.3-2.7 2.7c-.3.3-.6.5-1 .5l.4-6 10.6-9.1c.4-.4.1-.6-.4-.3L5.9 12.4l-5-1.6c-1.1-.3-1.2-1.1.2-1.6z"/></svg><span>@mgrabar</span></a>
+<a href="mailto:mattgrabar@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="2"/><path d="M2.3 6.2 12 14l9.7-7.8"/></svg><span>mattgrabar@gmail.com</span></a>
+</div></div>
+<div class="foot"><span>© mattgrabar, 2026</span><a class="mark" href="#top">В начало</a></div>
+</footer>
+</div>
+<dialog aria-labelledby="light-title">
+<div class="navbar"><h3 id="light-title"></h3><button id="close" type="button" aria-label="Закрыть"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>
+<div id="zoom"></div>
+</dialog>
+<script src="assets/controls.js"></script>
+<script src="assets/room.js"></script>
+</body>
+</html>
