@@ -63,6 +63,18 @@ function report(rows, days) {
   result.push("", "Сеанс — открытая вкладка, а не установленная личность.");
   return result.join("\n");
 }
+function visitReport(rows, site) {
+  const specific = site === "gym" ? " — 3D-тур" : site === "portfolio" ? " — Портфолио" : "";
+  const result = ["🕒 Последние просмотры (Минск)"+specific, ""];
+  if (!Array.isArray(rows) || rows.length === 0) result.push("Пока нет записей.");
+  else for (const row of rows.slice(0,30)) {
+    if (row.site !== "gym" && row.site !== "portfolio") continue;
+    const label = row.site === "gym" ? "3D-тур" : "Портфолио";
+    result.push(row.time+" | "+label+(Number(row.views)>1 ? " ×"+row.views : ""));
+  }
+  result.push("", "Время округлено до минуты. Повторные открытия учитываются как просмотры.");
+  return result.join("\n");
+}
 async function handle(request) {
   const origin=request.headers.get("origin") || "";
   const secret=env("ANALYTICS_TELEGRAM_WEBHOOK_SECRET");
@@ -76,13 +88,22 @@ async function handle(request) {
       const message=update?.message, chat=message?.chat;
       const allowed = env("ANALYTICS_TELEGRAM_CHAT_ID");
       if (!allowed || !chat || chat.type !== "private" || String(chat.id) !== allowed) return send(200,{ok:true});
-      const command=String(message.text || "").trim().split(/\s+/)[0].split("@")[0];
+      const parts=String(message.text || "").trim().split(/\s+/);
+      const command=parts[0].split("@")[0].toLowerCase();
       if (command === "/today" || command === "/week") {
         const days=command === "/today" ? 1 : 7;
         const stats=await rpc("matt_analytics_summary",{p_days:days});
         await telegram(report(stats,days),allowed);
+      } else if (command === "/visits") {
+        const site=(parts[1] || "").toLowerCase();
+        if (site && site !== "gym" && site !== "portfolio") {
+          await telegram("Используй /visits, /visits gym или /visits portfolio.",allowed);
+        } else {
+          const visits=await rpc("matt_analytics_visits",{p_site:site || null});
+          await telegram(visitReport(visits,site),allowed);
+        }
       } else if (command === "/start" || command === "/help") {
-        await telegram("Статистика mattgrabar.online\n/today — сегодня\n/week — последние 7 дней",allowed);
+        await telegram("Статистика mattgrabar.online\n/today — сегодня\n/week — последние 7 дней\n/visits — время последних просмотров\n/visits gym — только тур\n/visits portfolio — только портфолио",allowed);
       }
       return send(200,{ok:true});
     }

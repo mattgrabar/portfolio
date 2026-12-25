@@ -5,14 +5,20 @@
 
 ## Установить в существующий проект orbita-gym-demo
 
-1. В SQL Editor выполнить файл install.sql одним запросом. Он создаёт только отдельную схему matt_analytics_private и два RPC, недоступные анонимной роли или обычным пользователям.
+1. В SQL Editor выполнить файл install.sql одним запросом. Он создаёт только отдельную схему matt_analytics_private и три RPC, недоступные анонимной роли или обычным пользователям.
 2. Edge Functions > Deploy a new function > Via Editor: создать функцию site-analytics и вставить contents файла site-analytics.ts в index.ts. Отключить Verify JWT именно для этой новой функции, чтобы браузер и Telegram могли отправлять запросы. Текущие функции не трогать.
 3. В Edge Functions > Secrets добавить:
    - ANALYTICS_TELEGRAM_TOKEN — токен своего бота (не передавать в чат и не коммитить);
    - ANALYTICS_TELEGRAM_CHAT_ID — только личный chat ID владельца;
    - ANALYTICS_TELEGRAM_WEBHOOK_SECRET — случайная строка (не менее 32 символов, буквы и числа).
-4. Настроить webhook Telegram на https://bwaftmvhendsyjtunfsr.supabase.co/functions/v1/site-analytics c тем же webhook secret. Отправлять allowed_updates=["message"]. Команды /start, /today, /week.
+4. Настроить webhook Telegram на https://bwaftmvhendsyjtunfsr.supabase.co/functions/v1/site-analytics c тем же webhook secret. Отправлять allowed_updates=["message"]. Команды /start, /today, /week, /visits, /visits gym, /visits portfolio.
 5. После проверки Edge Function и прав приватной схемы подключить client.js на обоих сайтах отдельным коммитом. Сбор не активируется только от создания этих файлов.
 6. Проверить: отчёт от владельца, чужой чат не получает данные, только разрешённые Origin могут послать событие. Подлинность Telegram проверяется webhook-secret и ID чата. Origin ограничивает браузеры, но не удостоверяет посетителя; метрики приблизительны, не используются для идентификации человека. Ограничения частоты помогают от повторов, но не являются полной защитой от намеренного накручивания.
 
 Обновления кода функций следует применять из этого репозитория, без сохранения секретов в Git.
+
+## Добавить время посещений в уже установленную аналитику
+
+1. В SQL Editor выполнить `add-visit-times.sql`. Существующие события не изменяются.
+2. В имеющейся функции `site-analytics` заменить `index.ts` содержимым `site-analytics.ts` и нажать Deploy updates. Verify JWT должен оставаться выключенным; секреты и webhook не меняются.
+3. В личном Telegram-чате с ботом проверить `/visits`, `/visits gym`, `/visits portfolio`, `/today` и `/week`. Отображаются до 30 последних минут с просмотрами и количеством, часовой пояс Europe/Minsk. Это не список личностей.
