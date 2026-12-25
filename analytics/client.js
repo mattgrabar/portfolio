@@ -11,7 +11,7 @@
   if (footer) {
     const notice = document.createElement("small");
     notice.className = "analytics-notice";
-    notice.style.cssText = "display:block;max-width:100%;opacity:.8;font-size:12px;line-height:1.5;margin-top:8px";
+    notice.style.cssText = "display:block;flex-basis:100%;max-width:100%;opacity:.8;font-size:12px;line-height:1.5;margin-top:8px";
     notice.append(document.createTextNode("Статистика: обезличенные просмотры, сеансы, тип устройства, источник перехода и активное время. "));
     const toggle = document.createElement("button");
     toggle.type = "button";
