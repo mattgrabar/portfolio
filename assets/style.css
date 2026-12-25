@@ -44,8 +44,9 @@ h1 .stroke{position:absolute;width:82%;bottom:-.205em;left:5%;overflow:visible;c
 .work{border-top:1px solid var(--rule);padding-top:44px}
 h2{font-size:clamp(2.5rem,4.36vw,3.55rem);line-height:1.07}
 article{display:grid;grid-template-columns:57% 1fr;align-items:center;column-gap:7.5%;padding:38px 0 58px}
-article+article{grid-template-columns:1fr 57%;padding-top:14px;padding-bottom:70px}
-article+article figure{order:2}
+article+article{padding-top:14px;padding-bottom:70px}
+article:nth-of-type(even){grid-template-columns:1fr 57%}
+article:nth-of-type(even) figure{order:2}
 h3{font-size:clamp(2rem,3.5vw,2.9rem);letter-spacing:-.047em}
 .text p{margin:18px 0 10px;color:var(--muted)}
 .text{padding-bottom:40px}
@@ -57,6 +58,7 @@ h3{font-size:clamp(2rem,3.5vw,2.9rem);letter-spacing:-.047em}
 .info h3{font-size:clamp(1.68rem,2.4vw,2.12rem);margin:0 0 15px}
 .photo{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:1296/730;border-radius:5px;cursor:zoom-in;touch-action:pan-y pinch-zoom;background:#202224}
 .mobile .photo{aspect-ratio:844/390}
+.artgrabar .photo{aspect-ratio:1332/852}
 .frame{width:100%;height:100%;display:block;object-fit:contain;position:absolute;inset:0;pointer-events:none;user-select:none}
 .expand{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:36px;height:36px;background:#fff;color:#202224;border-radius:50%}
 .shotnav{gap:clamp(15px,2.05vw,30px);margin:5px 0 0;color:var(--muted);line-height:1;font-size:1rem}
@@ -86,7 +88,7 @@ html:has(dialog[open]){overflow:hidden}
  .room{padding:0}.view{width:98%}.note{left:-14%;bottom:4%}
  .hero{padding:56px 0 65px}
  article{column-gap:5%;grid-template-columns:55% 1fr}
- article+article{grid-template-columns:1fr 55%}
+ article:nth-of-type(even){grid-template-columns:1fr 55%}
  .text p{margin:14px 0 4px}
  .text{padding-bottom:25px}
  .info{grid-template-columns:32% 1fr}
@@ -101,7 +103,7 @@ html:has(dialog[open]){overflow:hidden}
  .note{font-size:.84rem;left:-7%;bottom:-2%}
  .info{display:block;padding:40px 0 43px}.info h2{margin-bottom:20px}
  article,article+article{display:flex;flex-direction:column;align-items:stretch;padding:25px 0 34px}
- article+article figure{order:0}
+ article:nth-of-type(even) figure{order:0}
  .text{padding:15px 0 0}.text p{max-width:32em}
  footer{padding:40px 0 20px}.foot{margin-top:36px}
  .work{padding-top:34px}.shotnav{gap:26px}
