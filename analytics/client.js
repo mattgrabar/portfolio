@@ -7,36 +7,13 @@
   const optout = "matt.analytics.optout";
   const sessionKey = "matt.analytics.session";
   const protectedMode = navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true;
-  const footer = document.querySelector("footer");
-  if (footer) {
-    const notice = document.createElement("small");
-    notice.className = "analytics-notice";
-    notice.style.cssText = "display:block;flex-basis:100%;max-width:100%;opacity:.8;font-size:12px;line-height:1.5;margin-top:8px";
-    notice.append(document.createTextNode("Статистика: обезличенные просмотры, сеансы, тип устройства, источник перехода и активное время. "));
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.style.cssText = "background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0";
-    const refreshToggle = () => {
-      try {
-        const disabled = localStorage.getItem(optout) === "1" || protectedMode;
-        toggle.textContent = protectedMode ? "Отключена настройками браузера" : disabled ? "Разрешить со следующего посещения" : "Отключить";
-        toggle.disabled = protectedMode;
-      } catch { toggle.hidden=true; }
-    };
-    toggle.addEventListener("click", () => {
-      try {
-        if (localStorage.getItem(optout) === "1") localStorage.removeItem(optout);
-        else {
-          localStorage.setItem(optout,"1");
-          sessionStorage.removeItem(sessionKey);
-          window.dispatchEvent(new Event("matt-analytics-optout"));
-        }
-        refreshToggle();
-      } catch {}
-    });
-    refreshToggle();
-    notice.append(toggle);
-    footer.append(notice);
+  // Honor previous device choices and allow a direct, non-interactive opt-out URL.
+  if (new URLSearchParams(location.search).get("analytics") === "off") {
+    try {
+      localStorage.setItem(optout,"1");
+      sessionStorage.removeItem(sessionKey);
+    } catch {}
+    return;
   }
   if (protectedMode) return;
   let session;
@@ -57,14 +34,11 @@
       else source="other";
     } catch { source="other"; }
   }
-  let enabled = true;
   const transmit = (kind, seconds) => {
-    if (!enabled) return;
     const payload = JSON.stringify({event:crypto.randomUUID(),session,kind,device,source,seconds});
     // The server derives the site from Origin; no personal identifiers or full referrers are sent.
     fetch(endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:payload,credentials:"omit",keepalive:true,referrerPolicy:"no-referrer"}).catch(()=>{});
   };
-  window.addEventListener("matt-analytics-optout",()=>{ enabled=false; });
   transmit("view",0);
   let activeMs=0, visibleSince=document.visibilityState==="visible"?performance.now():null, finished=false;
   const measure=()=>{
